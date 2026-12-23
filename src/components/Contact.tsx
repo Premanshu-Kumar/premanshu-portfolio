@@ -10,8 +10,8 @@ const Contact = () => {
           <div className="contact-box">
             <h4>Email</h4>
             <p>
-              <a href="mailto:premanshuu.kumar@gmail.com" data-cursor="disable">
-                premanshuu.kumar@gmail.com
+              <a href="mailto:premanshuu@outlook.com" data-cursor="disable">
+                premanshuu@outlook.com
               </a>
             </p>
             <h4>Location</h4>
@@ -51,7 +51,7 @@ const Contact = () => {
               Twitter <MdArrowOutward />
             </a>
             <a
-              href="https://www.instagram.com/23.12.mmii/"
+              href="https://www.instagram.com/nt_ur_premanshu/"
               target="_blank"
               rel="noreferrer"
               data-cursor="disable"

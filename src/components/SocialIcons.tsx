@@ -76,7 +76,7 @@ const SocialIcons = () => {
           </a>
         </span>
         <span>
-          <a href="https://www.instagram.com/23.12.mmii/" target="_blank" rel="noreferrer">
+          <a href="https://www.instagram.com/nt_ur_premanshu/" target="_blank" rel="noreferrer">
             <FaInstagram />
           </a>
         </span>

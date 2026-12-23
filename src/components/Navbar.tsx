@@ -32,11 +32,11 @@ const Navbar = () => {
           PREMANSHU
         </a>
         <a
-          href="mailto:premanshuu.kumar@gmail.com"
+          href="mailto:premanshuu@outlook.com"
           className="navbar-connect"
           data-cursor="disable"
         >
-          premanshuu.kumar@gmail.com
+          premanshuu@outlook.com
         </a>
         <ul>
           <li>
