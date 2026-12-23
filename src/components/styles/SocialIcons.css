@@ -54,7 +54,8 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  bottom: 20px;
+  /* sits above the "Powered by Netlify" badge */
+  bottom: 76px;
   right: 0;
   width: auto;
   text-wrap: nowrap;
@@ -78,7 +79,7 @@
   border-color: var(--accentColor);
   background: rgba(194, 164, 255, 0.2);
 }
-div.resume-button span {
+.resume-button > span {
   color: var(--accentColor);
   font-size: 16px;
   display: flex;
@@ -118,7 +119,7 @@ div.resume-button span {
     font-size: 26px;
   }
   .resume-button {
-    bottom: 40px;
+    bottom: 84px;
     font-size: 18px;
     line-height: 18px;
     letter-spacing: 4px;
@@ -126,9 +127,9 @@ div.resume-button span {
     background: transparent;
     backdrop-filter: none;
     border: none;
-    color: #5e5e5e;
+    color: #a8a3ab;
   }
-  div.resume-button span {
+  .resume-button > span {
     font-size: 22px;
     color: #fff;
   }

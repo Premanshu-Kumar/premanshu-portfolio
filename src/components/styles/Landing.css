@@ -12,6 +12,7 @@
   height: 100%;
   position: relative;
   max-width: var(--cMaxWidth);
+  z-index: 9;
 }
 .landing-circle1 {
   top: 0%;
@@ -323,7 +324,7 @@ h2.landing-info-h2 {
   }
   .landing-intro {
     top: 50%;
-    left: 55%;
+    left: 63%;
     right: auto;
     transform: translate(0%, -50%);
   }
@@ -341,7 +342,7 @@ h2.landing-info-h2 {
 @media screen and (min-width: 1200px) {
   .landing-intro {
     top: 50%;
-    left: 58%;
+    left: 65%;
     right: auto;
     transform: translate(0%, -50%);
   }
@@ -357,6 +358,9 @@ h2.landing-info-h2 {
   }
 }
 @media screen and (min-width: 1600px) {
+  .landing-intro {
+    left: 66%;
+  }
   .landing-intro h2 {
     font-size: 35px;
   }

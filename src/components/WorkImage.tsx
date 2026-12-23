@@ -29,6 +29,8 @@ const WorkImage = (props: Props) => {
         onMouseEnter={handleMouseEnter}
         onMouseLeave={() => setIsVideo(false)}
         target="_blank"
+        rel="noreferrer"
+        aria-label={props.alt ? `View ${props.alt} on GitHub` : undefined}
         data-cursor={"disable"}
       >
         {props.link && (

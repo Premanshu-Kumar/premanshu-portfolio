@@ -15,11 +15,7 @@ const Contact = () => {
               </a>
             </p>
             <h4>Location</h4>
-            <p>
-              <a href="#" data-cursor="disable">
-                India (Open to Remote / Relocation)
-              </a>
-            </p>
+            <p>India (Open to Remote / Relocation)</p>
           </div>
           <div className="contact-box">
             <h4>Social</h4>

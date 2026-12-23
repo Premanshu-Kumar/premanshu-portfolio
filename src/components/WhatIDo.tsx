@@ -8,21 +8,16 @@ const WhatIDo = () => {
     containerRef.current[index] = el;
   };
   useEffect(() => {
-    if (ScrollTrigger.isTouch) {
-      containerRef.current.forEach((container) => {
-        if (container) {
-          container.classList.remove("what-noTouch");
-          container.addEventListener("click", () => handleClick(container));
-        }
+    if (!ScrollTrigger.isTouch) return;
+    const listeners = new AbortController();
+    containerRef.current.forEach((container) => {
+      if (!container) return;
+      container.classList.remove("what-noTouch");
+      container.addEventListener("click", () => handleClick(container), {
+        signal: listeners.signal,
       });
-    }
-    return () => {
-      containerRef.current.forEach((container) => {
-        if (container) {
-          container.removeEventListener("click", () => handleClick(container));
-        }
-      });
-    };
+    });
+    return () => listeners.abort();
   }, []);
   return (
     <div className="whatIDO">
@@ -177,7 +172,7 @@ const WhatIDo = () => {
 export default WhatIDo;
 
 function handleClick(container: HTMLDivElement) {
-  container.classList.toggle("what-content-active");
+  const isActive = container.classList.toggle("what-content-active");
   container.classList.remove("what-sibling");
   if (container.parentElement) {
     const siblings = Array.from(container.parentElement.children);
@@ -185,7 +180,7 @@ function handleClick(container: HTMLDivElement) {
     siblings.forEach((sibling) => {
       if (sibling !== container) {
         sibling.classList.remove("what-content-active");
-        sibling.classList.toggle("what-sibling");
+        sibling.classList.toggle("what-sibling", isActive);
       }
     });
   }

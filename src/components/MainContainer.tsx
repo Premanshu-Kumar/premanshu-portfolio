@@ -2,6 +2,7 @@ import { lazy, PropsWithChildren, Suspense, useEffect, useState } from "react";
 import About from "./About";
 import Career from "./Career";
 import Contact from "./Contact";
+import ErrorBoundary from "./ErrorBoundary";
 import Cursor from "./Cursor";
 import Landing from "./Landing";
 import Navbar from "./Navbar";
@@ -17,17 +18,16 @@ const MainContainer = ({ children }: PropsWithChildren) => {
     window.innerWidth > 1024
   );
 
+  // Rebuild the text animations only when the layout breakpoint changes.
+  useEffect(() => setSplitText(), [isDesktopView]);
+
   useEffect(() => {
-    const resizeHandler = () => {
-      setSplitText();
-      setIsDesktopView(window.innerWidth > 1024);
-    };
-    resizeHandler();
+    const resizeHandler = () => setIsDesktopView(window.innerWidth > 1024);
     window.addEventListener("resize", resizeHandler);
     return () => {
       window.removeEventListener("resize", resizeHandler);
     };
-  }, [isDesktopView]);
+  }, []);
 
   return (
     <div className="container-main">
@@ -42,9 +42,11 @@ const MainContainer = ({ children }: PropsWithChildren) => {
             <WhatIDo />
             <Career />
             <Work />
+            <ErrorBoundary>
             <Suspense fallback={<div style={{ textAlign: "center", padding: "40px 0", color: "var(--accentColor)" }}>Loading Tech Stack...</div>}>
               <TechStack />
             </Suspense>
+            </ErrorBoundary>
             <Contact />
           </div>
         </div>

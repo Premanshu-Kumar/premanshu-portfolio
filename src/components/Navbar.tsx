@@ -8,12 +8,12 @@ gsap.registerPlugin(ScrollTrigger);
 
 const Navbar = () => {
   useEffect(() => {
-    let links = document.querySelectorAll(".header ul a");
+    const links = document.querySelectorAll(".header ul a");
     links.forEach((elem) => {
-      let element = elem as HTMLAnchorElement;
+      const element = elem as HTMLAnchorElement;
       element.addEventListener("click", (e) => {
-        let elem = e.currentTarget as HTMLAnchorElement;
-        let targetId = elem.getAttribute("data-href");
+        const elem = e.currentTarget as HTMLAnchorElement;
+        const targetId = elem.getAttribute("data-href");
         if (targetId) {
           e.preventDefault();
           const targetEl = document.querySelector(targetId);

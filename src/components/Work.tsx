@@ -59,38 +59,34 @@ const projects = [
 
 const Work = () => {
   useGSAP(() => {
-    if (window.innerWidth <= 1024) return;
-    const box = document.getElementsByClassName("work-box");
-    if (!box.length) return;
+    const media = gsap.matchMedia();
+    media.add("(min-width: 1025px)", () => {
+      const container = document.querySelector<HTMLElement>(".work-container")!;
+      const boxes = container.querySelectorAll<HTMLElement>(".work-box");
+      if (!boxes.length) return;
 
-    const rectLeft = document
-      .querySelector(".work-container")!
-      .getBoundingClientRect().left;
-    const rect = box[0].getBoundingClientRect();
-    const parentWidth = box[0].parentElement!.getBoundingClientRect().width;
-    let padding: number = parseInt(window.getComputedStyle(box[0]).padding) / 2 || 0;
-    const translateX = rect.width * box.length - (rectLeft + parentWidth) + padding;
+      // Measured on every refresh so the scroll distance survives a resize.
+      const getDistance = () => {
+        const { left, width } = container.getBoundingClientRect();
+        const padding = parseInt(getComputedStyle(boxes[0]).padding) / 2 || 0;
+        return boxes[0].offsetWidth * boxes.length - (left + width) + padding;
+      };
 
-    let timeline = gsap.timeline({
-      scrollTrigger: {
-        trigger: ".work-section",
-        start: "top top",
-        end: `+=${Math.max(translateX, 500)}`,
-        scrub: true,
-        pin: true,
-        id: "work",
-      },
+      gsap.to(".work-flex", {
+        x: () => -getDistance(),
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".work-section",
+          start: "top top",
+          end: () => `+=${Math.max(getDistance(), 500)}`,
+          scrub: true,
+          pin: true,
+          invalidateOnRefresh: true,
+          id: "work",
+        },
+      });
     });
-
-    timeline.to(".work-flex", {
-      x: -translateX,
-      ease: "none",
-    });
-
-    return () => {
-      timeline.kill();
-      ScrollTrigger.getById("work")?.kill();
-    };
+    return () => media.revert();
   }, []);
 
   return (
