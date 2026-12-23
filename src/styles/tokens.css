@@ -21,6 +21,8 @@
   --vessel-env: 0.7;
 
   --font: 'Archivo Variable', 'Arial Nova', Arial, sans-serif;
+  /* Netlify's free plan pins a badge to the bottom right corner; keep controls above it. */
+  --badge: 4.25rem;
   --gutter: clamp(1.25rem, 4.5vw, 4.5rem);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
