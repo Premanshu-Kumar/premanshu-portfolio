@@ -1,0 +1,55 @@
+/* Negative: dark ink on a silvered glass plate. Positive: the same plate, inverted. */
+:root {
+  color-scheme: light;
+  --plate: #cfd7df;
+  --sheet: #dee4ea;
+  --ink: #0f1a3a;
+  --ink-2: #414e70;
+  --line: #a9b5c5;
+  --accent: #1a3fd0;
+  --on-ink: #eef2f6;
+
+  --star-0: #1a3fd0;
+  --star-1: #b3123f;
+  --star-2: #874a00;
+  --star-3: #0a664c;
+  --star-4: #5b3c9f;
+
+  --vessel-low: #0d1a4a;
+  --vessel-high: #5f80ea;
+  --vessel-fog: #a3b0c4;
+  --vessel-env: 0.7;
+
+  --font: 'Archivo Variable', 'Arial Nova', Arial, sans-serif;
+  --gutter: clamp(1.25rem, 4.5vw, 4.5rem);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --t-small: 0.9375rem;
+  --t-body: clamp(1.0625rem, 0.98rem + 0.3vw, 1.1875rem);
+  --t-lede: clamp(1.1875rem, 1.05rem + 0.6vw, 1.5rem);
+  --t-h3: clamp(1.625rem, 1.2rem + 1.7vw, 2.625rem);
+  --t-h2: clamp(2.125rem, 1.4rem + 3vw, 4rem);
+  --t-h1: clamp(3.125rem, 1.4rem + 7.2vw, 8rem);
+}
+
+:root[data-plate='positive'] {
+  color-scheme: dark;
+  --plate: #111c42;
+  --sheet: #1a2854;
+  --ink: #e1e8f1;
+  --ink-2: #a6b3d1;
+  --line: #35457a;
+  --accent: #93b2ff;
+  --on-ink: #111c42;
+
+  --star-0: #93b2ff;
+  --star-1: #ff86a3;
+  --star-2: #f2b861;
+  --star-3: #63d6a9;
+  --star-4: #c6aeff;
+
+  --vessel-low: #22398c;
+  --vessel-high: #eef3fc;
+  --vessel-fog: #2b3a6c;
+  --vessel-env: 0.5;
+}
